@@ -1,0 +1,8 @@
+{
+  "provider": "offline",
+  "model": "llama3.1",
+  "base_url": "http://127.0.0.1:11434",
+  "timeout_seconds": 60,
+  "api_key_env": "JIN_MODEL_API_KEY"
+}
+

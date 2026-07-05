@@ -1,0 +1,418 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Джин | Карьерный центр</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar glass">
+        <div class="brand">
+          <div class="brand-mark">J</div>
+          <div>
+            <p class="eyebrow">Железная Орда OS</p>
+            <h1>Джин</h1>
+          </div>
+        </div>
+
+        <div class="rail-status">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Локальный режим</strong>
+            <small>карьерные данные остаются на этом ПК</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Рабочие режимы Jin">
+          <p class="rail-label">Рабочие режимы</p>
+          <button class="nav-item active" data-view-target="chat" type="button">
+            <span class="nav-index">01</span>
+            <div>
+              <strong>Карьерный диалог</strong>
+              <small>стратегия, резюме, интервью, рекрутеры</small>
+            </div>
+          </button>
+          <button class="nav-item" data-view-target="pipeline" type="button">
+            <span class="nav-index">02</span>
+            <div>
+              <strong>Вакансия -> пакет</strong>
+              <small>совпадение, резюме, письмо, интервью</small>
+            </div>
+          </button>
+          <button class="nav-item" data-view-target="tracker" type="button">
+            <span class="nav-index">03</span>
+            <div>
+              <strong>Трек и история</strong>
+              <small>вакансии, документы, следующие шаги</small>
+            </div>
+          </button>
+        </nav>
+
+        <nav class="nav nav-secondary" aria-label="Будущие модули Jin">
+          <p class="rail-label">Следующий слой</p>
+          <button class="nav-item locked" type="button" disabled>
+            <span class="nav-index">04</span>
+            <div>
+              <strong>Профиль</strong>
+              <small>главная память по опыту</small>
+            </div>
+          </button>
+          <button class="nav-item locked" type="button" disabled>
+            <span class="nav-index">05</span>
+            <div>
+              <strong>Документы</strong>
+              <small>резюме, письма, шаблоны</small>
+            </div>
+          </button>
+          <button class="nav-item locked" type="button" disabled>
+            <span class="nav-index">06</span>
+            <div>
+              <strong>Модель</strong>
+              <small>без API / локально</small>
+            </div>
+          </button>
+        </nav>
+
+        <div class="side-note">
+          <strong>Фокус Джин</strong>
+          <p>Карьера, вакансии, резюме, интервью, рабочие ситуации и переговоры.</p>
+          <div class="rail-rule">Внешнее действие — только после проверки пользователем.</div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar glass">
+          <div>
+            <p class="eyebrow">Платформа 2.0 / карьерный модуль</p>
+            <h2 id="viewTitle">Карьерный диалог</h2>
+          </div>
+          <div class="topbar-status">
+            <span id="modelBadge" class="badge">без API</span>
+            <span class="badge ghost">локально</span>
+            <span class="badge ghost">без автоотправки</span>
+          </div>
+        </header>
+
+        <section id="view-chat" class="view active">
+          <div class="chat-grid">
+            <section class="chat-panel glass">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">Главный режим</p>
+                  <h3>Что разбираем сегодня?</h3>
+                </div>
+                <span class="subtle">только карьера</span>
+              </div>
+
+              <div class="dialogue-toolbar" aria-label="Режим ответа">
+                <button class="mode-chip active" data-reply-mode="plan" type="button">
+                  <span>01</span> План действий
+                </button>
+                <button class="mode-chip" data-reply-mode="brief" type="button">
+                  <span>02</span> Коротко
+                </button>
+                <button class="mode-chip" data-reply-mode="deep" type="button">
+                  <span>03</span> Глубоко
+                </button>
+                <button class="mode-chip" data-reply-mode="message" type="button">
+                  <span>04</span> Текст рекрутеру
+                </button>
+              </div>
+
+              <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+              <div class="quick-prompts">
+                <button data-prompt="Разбери мой карьерный трек и скажи, куда логичнее двигаться дальше. Дай вывод, риски и следующие шаги." type="button">
+                  <span>Маршрут</span>
+                  <strong>Куда двигаться</strong>
+                </button>
+                <button data-prompt="Оцени вакансию: стоит ли подаваться, какие сильные совпадения, какие риски и как себя позиционировать. Сейчас скину описание." type="button">
+                  <span>Вакансия</span>
+                  <strong>Оценить совпадение</strong>
+                </button>
+                <button data-prompt="Помоги написать ответ рекрутеру. Тон: профессионально, спокойно, без лишней воды. Сейчас скину контекст." type="button">
+                  <span>Рекрутер</span>
+                  <strong>Сформулировать ответ</strong>
+                </button>
+                <button data-prompt="Подготовь меня к интервью по роли. Дай возможные вопросы, сильные истории из опыта и слабые места, которые нужно закрыть." type="button">
+                  <span>Интервью</span>
+                  <strong>Подготовиться</strong>
+                </button>
+              </div>
+
+              <div class="chat-composer">
+                <textarea
+                  id="chatInput"
+                  placeholder="Напиши Джин вопрос по карьере, вакансии, резюме, интервью или рабочей ситуации..."
+                ></textarea>
+                <button id="sendChat" class="primary" type="button">Отправить</button>
+              </div>
+            </section>
+
+            <aside class="focus-card glass">
+              <p class="section-label">Рабочая логика</p>
+              <h3>Как Джин помогает</h3>
+              <div class="focus-summary">
+                <strong>Формула ответа</strong>
+                <p>Ситуация -> вывод -> риск -> действие -> что подтвердить.</p>
+              </div>
+              <div class="focus-list">
+                <div><span>01</span> Держит карьерный контекст и не уходит в общие советы.</div>
+                <div><span>02</span> Разделяет факты, предположения и то, что нужно подтвердить.</div>
+                <div><span>03</span> Помогает превратить мысль в действие: резюме, ответ, план, подготовку.</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-pipeline" class="view">
+          <section class="pipeline-panel glass">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Рабочий процесс</p>
+                <h3>От вакансии до готового пакета</h3>
+              </div>
+              <span id="progressPercent" class="progress-percent">0%</span>
+            </div>
+
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div class="steps">
+              <button class="step active" data-step="0" type="button"><span>1</span>Вакансия</button>
+              <button class="step" data-step="1" type="button"><span>2</span>Приём</button>
+              <button class="step" data-step="2" type="button"><span>3</span>Требования</button>
+              <button class="step" data-step="3" type="button"><span>4</span>Сверка</button>
+              <button class="step" data-step="4" type="button"><span>5</span>Резюме</button>
+              <button class="step" data-step="5" type="button"><span>6</span>Письмо</button>
+              <button class="step" data-step="6" type="button"><span>7</span>Готово</button>
+            </div>
+
+            <div id="currentStage" class="stage-card">Статус: ожидаю ссылку или текст вакансии.</div>
+
+            <div class="pipeline-assist">
+              <article class="assist-card">
+                <span>Качество входа</span>
+                <strong id="inputQuality">Нужна ссылка или текст вакансии</strong>
+                <p>Чем больше текста вакансии, тем меньше догадок в резюме и письме.</p>
+              </article>
+              <article class="assist-card">
+                <span>На выходе</span>
+                <strong>Резюме + письмо + интервью</strong>
+                <p>Все неподтверждённые факты должны быть отмечены перед отправкой.</p>
+              </article>
+              <article class="assist-card">
+                <span>Правило</span>
+                <strong>Сначала проверка</strong>
+                <p>Джин готовит черновик. Решение и отправка остаются за пользователем.</p>
+              </article>
+            </div>
+
+            <div class="stage-viewport">
+              <section class="stage-screen active" data-screen="0">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 1</p>
+                    <h3>Дай Джин вакансию</h3>
+                  </div>
+                  <span>входные данные</span>
+                </div>
+                <p class="screen-copy">Вставь ссылку, текст вакансии или оба варианта. Этот режим нужен, когда требуется готовый пакет резюме под конкретную позицию.</p>
+                <div class="form-row">
+                  <input id="company" placeholder="Компания" />
+                  <input id="role" placeholder="Роль / позиция" />
+                </div>
+                <input id="url" placeholder="Ссылка на вакансию" />
+                <textarea id="vacancyText" class="vacancy-text" placeholder="Текст вакансии или анкеты"></textarea>
+                <div class="stage-actions">
+                  <button id="nextVacancy" class="primary" type="button">Принять вакансию</button>
+                </div>
+              </section>
+
+              <section class="stage-screen" data-screen="1">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 2</p>
+                    <h3>Приём и контекст</h3>
+                  </div>
+                  <span>выбор вакансии</span>
+                </div>
+                <p class="screen-copy">Джин фиксирует источник, роль и компанию. Можно продолжить по уже сохранённой вакансии.</p>
+                <select id="vacancySelect"></select>
+                <div id="vacancySummary" class="summary-box">Пока нет выбранной вакансии.</div>
+                <div class="stage-actions">
+                  <button class="secondary" data-back type="button">Назад</button>
+                  <button id="nextRequirements" class="primary" type="button">Разобрать требования</button>
+                </div>
+              </section>
+
+              <section class="stage-screen" data-screen="2">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 3</p>
+                    <h3>Требования и фильтры</h3>
+                  </div>
+                  <span>структура</span>
+                </div>
+                <div id="analysis" class="analysis empty">Разбор появится после запуска проверки.</div>
+                <div class="stage-actions">
+                  <button class="secondary" data-back type="button">Назад</button>
+                  <button id="nextGenerate" class="primary" type="button">Собрать пакет</button>
+                </div>
+              </section>
+
+              <section class="stage-screen" data-screen="3">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 4</p>
+                    <h3>Сверка с профилем</h3>
+                  </div>
+                  <span>совпадения и пробелы</span>
+                </div>
+                <div id="matchPanel" class="analysis empty">После генерации здесь будет видно, что совпадает с твоим профилем, а что нужно подтвердить.</div>
+              </section>
+
+              <section class="stage-screen" data-screen="4">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 5</p>
+                    <h3>Черновик резюме</h3>
+                  </div>
+                  <span>документ</span>
+                </div>
+                <div id="cvPreview" class="document-preview">Черновик резюме появится после сборки пакета.</div>
+              </section>
+
+              <section class="stage-screen" data-screen="5">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Шаг 6</p>
+                    <h3>Письмо и интервью</h3>
+                  </div>
+                  <span>коммуникация</span>
+                </div>
+                <div id="letterPreview" class="document-preview">Сопроводительный текст и интервью-план появятся после сборки пакета.</div>
+              </section>
+
+              <section class="stage-screen" data-screen="6">
+                <div class="screen-head">
+                  <div>
+                    <p class="screen-kicker">Финал</p>
+                    <h3>Готовый карьерный пакет</h3>
+                  </div>
+                  <span>черновик готов</span>
+                </div>
+                <div class="result-toolbar">
+                  <span>Черновик резюме + сопроводительное + интервью-план</span>
+                  <a id="downloadLink" class="secondary link" href="#" hidden>Скачать файл</a>
+                </div>
+                <pre id="output">Пока нет артефакта.</pre>
+                <div class="stage-actions">
+                  <button class="secondary" data-reset type="button">Новая вакансия</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-tracker" class="view">
+          <section class="tracker-panel glass">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">История</p>
+                <h3>Вакансии и пакеты</h3>
+              </div>
+              <span class="subtle">локальная память</span>
+            </div>
+            <div class="tracker-summary">
+              <article>
+                <span>Вакансии</span>
+                <strong id="vacancyCount">0</strong>
+              </article>
+              <article>
+                <span>Пакеты</span>
+                <strong id="artifactCount">0</strong>
+              </article>
+              <article>
+                <span>Следующий шаг</span>
+                <strong id="trackerNextStep">добавить вакансию</strong>
+              </article>
+            </div>
+            <div class="tracker-grid">
+              <section>
+                <h4>Последние вакансии</h4>
+                <div id="vacancyList" class="cards"></div>
+              </section>
+              <section>
+                <h4>Последние артефакты</h4>
+                <div id="artifactList" class="cards"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="inspector glass" aria-label="Статус Джин">
+        <section class="agent-card">
+          <div class="portrait-wrap">
+            <img src="/jin-portrait.png" alt="Jin portrait" class="portrait" />
+            <div class="portrait-glow"></div>
+          </div>
+          <div>
+            <p class="section-label">Активный агент</p>
+            <h2>Джин</h2>
+            <p>HR-консультант, карьерный стратег, строгая к фактам.</p>
+          </div>
+        </section>
+
+        <div class="agent-pulse">
+          <span></span>
+          <strong id="activeThought">Ожидаю запрос</strong>
+        </div>
+
+        <div class="agent-safety">
+          <div>
+            <span>Контур</span>
+            <strong>Карьера</strong>
+          </div>
+          <div>
+            <span>Действия</span>
+            <strong>черновики</strong>
+          </div>
+        </div>
+
+        <section class="dock-block">
+          <div class="dock-title">
+            <p class="section-label">Сеть агента</p>
+            <h2>Карта действий</h2>
+          </div>
+          <div class="network-map">
+            <canvas id="mindCanvas"></canvas>
+            <div class="neural-title">
+              <span>JIN_CAREER_NET</span>
+              <small id="networkMode">режим: ожидание</small>
+            </div>
+            <div class="neural-core"><span></span></div>
+          </div>
+          <div id="mindLog" class="mind-log">
+            <div class="mind-line active">Ожидаю карьерный вопрос или вакансию.</div>
+            <div class="mind-line">Внешние действия не выполняю без пользователя.</div>
+          </div>
+          <div class="module-map" aria-label="Модули Jin">
+            <div data-module="profile"><span></span>Профиль</div>
+            <div data-module="vacancy"><span></span>Вакансия</div>
+            <div data-module="requirements"><span></span>Требования</div>
+            <div data-module="artifact"><span></span>Документы</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

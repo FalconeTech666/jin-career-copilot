@@ -1,0 +1,15 @@
+config.json
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+data/
+exports/
+*.sqlite
+*.sqlite3
+*.db
+*.pid
+*.log
+.DS_Store
+Thumbs.db
